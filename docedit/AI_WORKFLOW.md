@@ -57,3 +57,19 @@ the frontend, the test suite, and this documentation set.
   for; the scope cuts and tradeoffs in `ARCHITECTURE.md` reflect my own
   judgment about what this assignment is actually testing, not a default
   the AI proposed unchallenged.
+
+## Deployment and the walkthrough video
+
+- Also deployed a second, parallel version to Cloudflare Workers + D1
+  (`worker/worker.js`, see `CLOUDFLARE_DEPLOY.md`), to avoid depending on
+  Railway's free-tier project limits. The Worker reimplements every Express
+  route by hand against D1's async API and native `FormData`, since
+  Workers has no filesystem or Express-compatible runtime.
+- The **walkthrough video** itself was produced with AI assistance: the
+  on-screen actions (creating a document, formatting it, uploading a file,
+  sharing it, switching between seeded users) were driven through browser
+  automation against the live deployment, screen-captured, and assembled
+  into a silent, captioned video (text overlays instead of narration — no
+  synthesized or human voiceover was used). I reviewed the recording and
+  its captions before submitting. I'm flagging this explicitly rather than
+  presenting it as a screen capture I narrated myself.

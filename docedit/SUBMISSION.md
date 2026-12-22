@@ -17,9 +17,22 @@
 
 ## Live deployment
 
-See `walkthrough_video_url.txt` for the demo video and the live URL noted
-there / in this file once deployed (filled in after deployment — see
-deployment status note below).
+- **Primary (Cloudflare Workers + D1)**: https://docedit.muhammadfarazkhalil94.workers.dev
+- **Secondary (Railway)**: https://docedit-production-98f08194.up.railway.app
+
+Both run the same feature set against separately seeded data. See
+`CLOUDFLARE_DEPLOY.md` for how the Cloudflare one is wired up.
+
+## Walkthrough video
+
+A 3-minute silent, captioned walkthrough (screen recording with on-screen
+text instead of narration) covering document creation, rich-text
+formatting, file upload, sharing, and per-user access control:
+
+https://drive.google.com/drive/folders/1071qKZf0Y63RwMpP_ZKgbWghZ7-Y3EBp
+
+(Google Drive folder — also contains this repo's docs.) How the video was
+produced is disclosed in `AI_WORKFLOW.md`.
 
 ## Status
 
