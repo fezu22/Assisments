@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DocEdit — lightweight collaborative docs</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">DocEdit</div>
+      <div class="userbox">
+        <label for="userSwitch">Viewing as</label>
+        <select id="userSwitch"></select>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-actions">
+          <button id="newDocBtn" class="primary">+ New document</button>
+          <label class="upload-label">
+            Upload .txt / .md
+            <input type="file" id="uploadInput" accept=".txt,.md" hidden />
+          </label>
+        </div>
+
+        <div class="doc-section">
+          <h3>My documents</h3>
+          <ul id="ownedList" class="doc-list"></ul>
+        </div>
+        <div class="doc-section">
+          <h3>Shared with me</h3>
+          <ul id="sharedList" class="doc-list"></ul>
+        </div>
+      </aside>
+
+      <main class="editor-pane" id="editorPane">
+        <div id="emptyState" class="empty-state">
+          <p>Select a document, create a new one, or upload a .txt/.md file to get started.</p>
+        </div>
+
+        <div id="editorWrap" class="editor-wrap" hidden>
+          <div class="editor-head">
+            <input id="titleInput" class="title-input" />
+            <div class="editor-head-actions">
+              <span id="roleTag" class="role-tag"></span>
+              <button id="shareBtn" class="secondary">Share</button>
+              <span id="saveStatus" class="save-status"></span>
+            </div>
+          </div>
+
+          <div class="toolbar" id="toolbar">
+            <button data-cmd="bold" title="Bold"><b>B</b></button>
+            <button data-cmd="italic" title="Italic"><i>I</i></button>
+            <button data-cmd="underline" title="Underline"><u>U</u></button>
+            <span class="sep"></span>
+            <button data-cmd="formatBlock" data-value="H1" title="Heading 1">H1</button>
+            <button data-cmd="formatBlock" data-value="H2" title="Heading 2">H2</button>
+            <button data-cmd="formatBlock" data-value="P" title="Paragraph">P</button>
+            <span class="sep"></span>
+            <button data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
+            <button data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+          </div>
+
+          <div id="content" class="content" contenteditable="true"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="shareModal" class="modal" hidden>
+    <div class="modal-card">
+      <h3>Share "<span id="shareDocTitle"></span>"</h3>
+      <div id="currentShares"></div>
+      <div class="share-form">
+        <select id="shareUserSelect"></select>
+        <select id="sharePermSelect">
+          <option value="edit">Can edit</option>
+          <option value="view">Can view</option>
+        </select>
+        <button id="shareGrantBtn" class="primary">Grant access</button>
+      </div>
+      <button id="shareCloseBtn" class="secondary">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
