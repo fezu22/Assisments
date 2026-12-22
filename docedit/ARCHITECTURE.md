@@ -34,10 +34,15 @@ background, and I'd reach for it there.
 ## Why SQLite over Postgres/Supabase
 
 The assignment explicitly allows "any practical storage approach ... local
-file-based store if well documented." SQLite via `better-sqlite3` gives
-real SQL, real persistence across restarts, and zero external services to
-provision, configure, or hand credentials for — which matters for a
-reviewer who just wants to run `npm install && npm start` and have it work.
+file-based store if well documented." SQLite — via Node's built-in
+`node:sqlite` (originally `better-sqlite3`, switched to avoid a native
+build step on deploy, see below) — gives real SQL, real persistence
+across restarts, and zero external services to provision, configure, or
+hand credentials for — which matters for a reviewer who just wants to run
+`npm install && npm start` and have it work. A second, Cloudflare-hosted
+deployment instead uses D1 (Cloudflare's managed SQLite) for the same
+reason, in an environment where no filesystem is available at all — see
+`CLOUDFLARE_DEPLOY.md`.
 
 ## Data model
 
