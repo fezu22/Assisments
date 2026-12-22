@@ -16,8 +16,10 @@ take-home assignment.
 
 ## Stack
 
-- **Backend:** Node.js + Express + `better-sqlite3` (file-based SQL, zero
-  external services to stand up) + `multer` for uploads.
+- **Backend:** Node.js + Express + Node's built-in `node:sqlite`
+  (file-based SQL, zero external services to stand up, no native build
+  step) + `multer` for uploads. A parallel Cloudflare Workers + D1 version
+  of the same API lives in `worker/` — see `CLOUDFLARE_DEPLOY.md`.
 - **Frontend:** a single static page with vanilla JS and `contentEditable`
   for rich text (no build step, no framework — see `ARCHITECTURE.md` for why).
 - **Auth:** mocked. There's no password login; instead you pick which seeded
