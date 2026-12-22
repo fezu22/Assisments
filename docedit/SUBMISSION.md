@@ -26,14 +26,16 @@ Both run the same feature set against separately seeded data. See
 
 ## Walkthrough video
 
-A 3-minute silent, captioned walkthrough (screen recording with on-screen
-text instead of narration) covering document creation, rich-text
-formatting, file upload, sharing, and per-user access control:
+A ~2:47 captioned walkthrough with narration, covering document creation,
+rich-text formatting, file upload, sharing, and per-user access control:
 
-https://drive.google.com/drive/folders/1071qKZf0Y63RwMpP_ZKgbWghZ7-Y3EBp
+https://drive.google.com/file/d/1BFYbAQCcW88gqzl2LfvWd6nxFyvgN6Vd/view
 
-(Google Drive folder — also contains this repo's docs.) How the video was
-produced is disclosed in `AI_WORKFLOW.md`.
+Full folder (also contains this repo's docs, plus the earlier silent
+version): https://drive.google.com/drive/folders/1071qKZf0Y63RwMpP_ZKgbWghZ7-Y3EBp
+
+How the video and its voiceover were produced is disclosed in
+`AI_WORKFLOW.md`.
 
 ## Status
 

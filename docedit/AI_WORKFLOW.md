@@ -68,8 +68,10 @@ the frontend, the test suite, and this documentation set.
 - The **walkthrough video** itself was produced with AI assistance: the
   on-screen actions (creating a document, formatting it, uploading a file,
   sharing it, switching between seeded users) were driven through browser
-  automation against the live deployment, screen-captured, and assembled
-  into a silent, captioned video (text overlays instead of narration — no
-  synthesized or human voiceover was used). I reviewed the recording and
-  its captions before submitting. I'm flagging this explicitly rather than
-  presenting it as a screen capture I narrated myself.
+  automation against the live deployment and screen-captured. I wrote the
+  narration script myself (matching what I'd actually say about my own
+  decisions), generated the voiceover audio from it with an AI
+  text-to-speech tool, and had it assembled with the captured footage and
+  captions. I reviewed the recording, the narration, and the captions
+  before submitting. I'm flagging the AI-generated voice explicitly rather
+  than presenting it as my own recorded voice.
