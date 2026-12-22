@@ -1,13 +1,30 @@
 const path = require("path");
 const fs = require("fs");
-const Database = require("better-sqlite3");
+// Node's built-in SQLite (stable enough for this scope; avoids a native
+// addon build step like better-sqlite3, which is what broke the first
+// Railway deploy — see ARCHITECTURE.md).
+const { DatabaseSync } = require("node:sqlite");
 
 const DATA_DIR = path.join(__dirname, "..", "data");
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const DB_PATH = process.env.DOCEDIT_DB || path.join(DATA_DIR, "docedit.sqlite");
-const db = new Database(DB_PATH);
-db.pragma("journal_mode = WAL");
+const raw = new DatabaseSync(DB_PATH);
+raw.exec("PRAGMA journal_mode = WAL;");
+
+// Thin wrapper so the rest of the app can keep using the better-sqlite3-style
+// db.prepare(sql).run(...)/.get(...)/.all(...) API.
+const db = {
+  exec: (sql) => raw.exec(sql),
+  prepare: (sql) => {
+    const stmt = raw.prepare(sql);
+    return {
+      run: (...args) => stmt.run(...args),
+      get: (...args) => stmt.get(...args),
+      all: (...args) => stmt.all(...args),
+    };
+  },
+};
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
