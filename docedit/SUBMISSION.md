@@ -6,13 +6,14 @@
   (`server/test/documents.test.js`).
 - `client/` — static frontend (`index.html`, `app.js`, `style.css`), no
   build step.
+- `worker/` — Cloudflare Workers + D1 port of the same API.
 - `README.md` — setup/run instructions, supported upload types, seeded
   users.
 - `ARCHITECTURE.md` — scope decisions and tradeoffs, data model, what was
   deliberately left out and why, what I'd build next with more time.
 - `AI_WORKFLOW.md` — which AI tools were used, what was changed/rejected,
-  how output was verified.
-- `walkthrough_video_url.txt` — link to the recorded walkthrough.
+  how output was verified, and how the walkthrough video was produced.
+- `CLOUDFLARE_DEPLOY.md` — how the Cloudflare deployment is set up.
 - `package.json` — dependencies and `npm start` / `npm test` scripts.
 
 ## Live deployment
